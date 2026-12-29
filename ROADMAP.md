@@ -1,6 +1,6 @@
 # TidalMilk roadmap
 
-Ideas from Greg, 2026-12-29.
+Ideas, not promises. Started 2026-12-29.
 
 ## 1. Visualizer controls
 
@@ -17,7 +17,7 @@ Ideas from Greg, 2026-12-29.
 
 ## 3. Sign-in
 
-- Greg's first sign-in on 2026-12-29 got a CloudFront 403 "Request blocked" page, in TidalMilk's sign-in window and in
+- A first sign-in on 2026-12-29 got a CloudFront 403 "Request blocked" page, in TidalMilk's sign-in window and in
   Firefox. So the block is not specific to our window. The cause is not known.
 - The sign-in code is unchanged from SONE 0.25.1, so check whether SONE has the same problem and report it upstream if so.
 - Login codes work, but TIDAL limits them to AAC. The sign-in screen should say so clearly.

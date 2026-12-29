@@ -14,7 +14,7 @@ interface AboutModalProps {
 
 const RELEASES_URL = `${REPO_URL}/releases`;
 const ISSUES_URL = `${REPO_URL}/issues`;
-const LICENSE_URL = `${REPO_URL}/blob/master/LICENSE`;
+const LICENSE_URL = `${REPO_URL}/blob/HEAD/LICENSE`;
 const AUTHOR_URL = "https://github.com/lullabyX";
 const PATREON_URL = "https://patreon.com/lullabyX";
 

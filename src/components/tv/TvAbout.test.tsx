@@ -123,9 +123,9 @@ describe("TvAboutSection", () => {
     const [project, report] = await Promise.all(
       spec.items.map((i) => i.submenu!()),
     );
-    expect(project.qr).toBe("https://github.com/lullabyX/sone");
+    expect(project.qr).toBe("https://github.com/nevermore131315/TidalMilk");
     expect(report.qr).toBe(
-      "https://github.com/lullabyX/sone/issues/new/choose",
+      "https://github.com/nevermore131315/TidalMilk/issues/new/choose",
     );
   });
 
