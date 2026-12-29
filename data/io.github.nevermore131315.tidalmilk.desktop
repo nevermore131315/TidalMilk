@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=TidalMilk
+Comment=TIDAL player with a MilkDrop visualizer
+Categories=AudioVideo;Audio;Music;Player;
+Exec=tidalmilk
+Icon=io.github.nevermore131315.tidalmilk
+Terminal=false
+Type=Application
+StartupWMClass=tidalmilk
+GenericName=TIDAL Music Client
+StartupNotify=true
+Keywords=tidal;music;milkdrop;visualizer;winamp;

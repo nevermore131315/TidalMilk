@@ -65,7 +65,7 @@ impl MprisHandle {
                 let (bus_name, desktop_entry) = if std::env::var("SNAP").is_ok() {
                     ("sone", "sone_sone")
                 } else {
-                    ("io.github.lullabyX.sone", "io.github.lullabyX.sone")
+                    ("io.github.nevermore131315.tidalmilk", "io.github.nevermore131315.tidalmilk")
                 };
                 let player = match Player::builder(bus_name)
                     .can_play(true)
@@ -102,7 +102,7 @@ impl MprisHandle {
                 };
 
                 // Identity + desktop entry so KDE/GNOME can associate with the window
-                player.set_identity("SONE").await.ok();
+                player.set_identity("TidalMilk").await.ok();
                 player.set_desktop_entry(desktop_entry).await.ok();
 
                 // Wire control callbacks — reuse existing tray event system

@@ -73,6 +73,11 @@
     "selectDevice": "Choisir un périphérique",
     "shortcuts": "Raccourcis clavier"
   },
+  "milk": {
+    "background": "Visualiseur en arrière-plan",
+    "takeover": "Visualiseur en plein écran",
+    "blocked": "Ce visuel ne sera plus affiché"
+  },
   "shortcuts": {
     "title": "Raccourcis clavier",
     "fixed": "Non modifiable",
@@ -98,9 +103,13 @@
       "zoomReset": "Rétablir le zoom à 100 %",
       "toggleExclusive": "Sortie exclusive : oui / non",
       "toggleBitPerfect": "Mode bit-perfect : oui / non",
+      "milkTakeover": "Visualiseur en plein écran",
+      "milkBackground": "Visualiseur en arrière-plan : oui / non",
+      "milkNext": "Visuel suivant",
+      "milkBlock": "Ne plus jamais afficher ce visuel",
       "toggleShortcuts": "Afficher les raccourcis clavier",
       "closeWindow": "Fermer la fenêtre",
-      "quitApp": "Quitter SONE"
+      "quitApp": "Quitter TidalMilk"
     },
     "keys": {
       "ctrl": "Ctrl",

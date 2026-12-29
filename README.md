@@ -1,3 +1,25 @@
+# TidalMilk
+
+[SONE](https://github.com/lullabyX/sone), the TIDAL player for Linux by lullabyX, with a MilkDrop visualizer
+([Butterchurn](https://github.com/jberg/butterchurn), MIT) grafted in. GPL-3.0, like SONE. Not affiliated with TIDAL.
+
+| Key | Does |
+| --- | --- |
+| `Shift+V` | Visualizer behind the interface, on / off |
+| `V` | Visualizer fullscreen, interface gone. `V`, `Esc` or a double-click brings it back |
+| `N` | Next visual (they also change every 30 s) |
+| `X` | Never show this visual again |
+
+All four can be rebound under **Shortcuts**. Install or update for the current user: `./scripts/install-local.sh`
+
+How it works: `src-tauri/src/visualizer.rs` copies the samples on their way to the output, stamped with the moment
+they will be heard, and `src/components/MilkLayer.tsx` draws whatever is audible right now. The audio itself is not
+touched, so bit-perfect output stays bit-perfect. Settings live in `~/.config/tidalmilk`, separate from SONE's.
+
+Pulling in a new SONE release: `git fetch upstream --tags && git merge <tag>`
+
+---
+
 <div align="center">
   <img src="sone.png" alt="SONE" width="150">
   <h1>SONE</h1>

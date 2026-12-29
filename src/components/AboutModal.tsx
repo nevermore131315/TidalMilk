@@ -87,7 +87,7 @@ export default function AboutModal({ open, onClose }: AboutModalProps) {
             draggable={false}
           />
           <h2 className="text-[20px] font-bold text-th-text-primary tracking-tight">
-            SONE
+            TidalMilk
           </h2>
           <div className="mt-1 flex items-center gap-2 text-[12px] text-th-text-muted">
             <button

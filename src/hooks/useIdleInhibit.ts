@@ -4,6 +4,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { isPlayingAtom } from "../atoms/playback";
 import { tvModeAtom } from "../atoms/tv";
 import { maximizedPlayerAtom } from "../atoms/ui";
+import { milkTakeoverAtom } from "../atoms/visualizer";
 import {
   currentVideoAtom,
   videoExpandedAtom,
@@ -24,10 +25,11 @@ export function useIdleInhibit() {
   const videoFullscreen = useAtomValue(videoFullscreenAtom);
   const maximized = useAtomValue(maximizedPlayerAtom);
   const tvMode = useAtomValue(tvModeAtom);
+  const milkTakeover = useAtomValue(milkTakeoverAtom);
 
   const sleep = isPlaying || videoPlaying;
   const screen =
-    (sleep && (maximized || tvMode)) ||
+    (sleep && (maximized || tvMode || milkTakeover)) ||
     (videoPlaying && (videoExpanded || videoFullscreen));
 
   // Calls can finish out of order; the backend drops any older than the last.

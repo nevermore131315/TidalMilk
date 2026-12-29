@@ -1,4 +1,5 @@
 allowBuilds:
+  core-js: false
   esbuild: true
 # pnpm 11.x supply-chain verifier requires network access during install
 # (fetches publish dates from registry.npmjs.org), which breaks offline

@@ -17,7 +17,7 @@ export default function Header() {
   };
 
   return (
-    <div className="h-16 flex items-center justify-between px-6 bg-th-base z-30 shrink-0 sticky top-0">
+    <div className="h-16 flex items-center justify-between px-6 bg-th-base page-header z-30 shrink-0 sticky top-0">
       <div className="flex items-center gap-4 flex-1 min-w-0">
         <div className="flex items-center gap-2 shrink-0">
           <button

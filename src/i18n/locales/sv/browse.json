@@ -73,6 +73,11 @@
     "selectDevice": "Välj enhet",
     "shortcuts": "Kortkommandon"
   },
+  "milk": {
+    "background": "Visualisering i bakgrunden",
+    "takeover": "Visualisering i helskärm",
+    "blocked": "Den visualiseringen visas inte igen"
+  },
   "shortcuts": {
     "title": "Kortkommandon",
     "fixed": "Kan inte ändras",
@@ -98,9 +103,13 @@
       "zoomReset": "Återställ zoomen till 100 %",
       "toggleExclusive": "Exklusiv utgång på/av",
       "toggleBitPerfect": "Bitperfekt läge på/av",
+      "milkTakeover": "Visualisering i helskärm",
+      "milkBackground": "Visualisering i bakgrunden på/av",
+      "milkNext": "Nästa visualisering",
+      "milkBlock": "Visa aldrig den här visualiseringen igen",
       "toggleShortcuts": "Visa kortkommandon",
       "closeWindow": "Stäng fönstret",
-      "quitApp": "Avsluta SONE"
+      "quitApp": "Avsluta TidalMilk"
     },
     "keys": {
       "ctrl": "Ctrl",

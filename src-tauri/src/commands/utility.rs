@@ -811,7 +811,7 @@ async fn test_proxy_connection_inner(
 }
 
 fn logging_toggle_path() -> Option<std::path::PathBuf> {
-    dirs::config_dir().map(|d| d.join("sone").join("logging.toggle"))
+    dirs::config_dir().map(|d| d.join("tidalmilk").join("logging.toggle"))
 }
 
 #[tauri::command]

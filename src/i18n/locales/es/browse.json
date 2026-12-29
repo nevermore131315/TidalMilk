@@ -73,6 +73,11 @@
     "selectDevice": "Elegir dispositivo",
     "shortcuts": "Atajos de teclado"
   },
+  "milk": {
+    "background": "Visualizador de fondo",
+    "takeover": "Visualizador a pantalla completa",
+    "blocked": "Ese visual no volverá a aparecer"
+  },
   "shortcuts": {
     "title": "Atajos de teclado",
     "fixed": "No se puede cambiar",
@@ -98,9 +103,13 @@
       "zoomReset": "Restablecer zoom al 100 %",
       "toggleExclusive": "Salida exclusiva: sí / no",
       "toggleBitPerfect": "Modo bit-perfect: sí / no",
+      "milkTakeover": "Visualizador a pantalla completa",
+      "milkBackground": "Visualizador de fondo: sí / no",
+      "milkNext": "Siguiente visual",
+      "milkBlock": "No volver a mostrar este visual",
       "toggleShortcuts": "Mostrar atajos de teclado",
       "closeWindow": "Cerrar ventana",
-      "quitApp": "Salir de SONE"
+      "quitApp": "Salir de TidalMilk"
     },
     "keys": {
       "ctrl": "Ctrl",

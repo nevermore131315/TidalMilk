@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "SONE",
+  "productName": "TidalMilk",
   "version": "0.25.1",
-  "identifier": "io.github.lullabyX.sone",
+  "identifier": "io.github.nevermore131315.tidalmilk",
   "build": {
     "beforeDevCommand": "pnpm dev",
     "devUrl": "http://localhost:1420",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "SONE",
+        "title": "TidalMilk",
         "width": 1200,
         "height": 800,
         "visible": false,

@@ -100,6 +100,13 @@ import { useShortcuts } from "../hooks/useShortcuts";
 import { useMcpBridge } from "../hooks/useMcpBridge";
 import { useOverlayBridge } from "../hooks/useOverlayBridge";
 import { useMprisFullscreen } from "../hooks/useMprisFullscreen";
+import {
+  milkBackgroundAtom,
+  milkBlockedAtom,
+  milkPresetAtom,
+  milkSkipAtom,
+  milkTakeoverAtom,
+} from "../atoms/visualizer";
 import { useFullscreenEscape } from "../hooks/useFullscreenEscape";
 import { useIdleInhibit } from "../hooks/useIdleInhibit";
 import { useToast } from "../contexts/ToastContext";
@@ -1268,7 +1275,7 @@ export function AppInitializer() {
       const track = store.get(currentTrackAtom);
       const text = track
         ? `${getTrackDisplayTitle(track)} — ${getTrackArtistDisplay(track)}`
-        : "Sone";
+        : "TidalMilk";
       invoke("update_tray_tooltip", { text })
         .then((r) => console.log("[tray tooltip]", text, "→", r))
         .catch((e) => console.error("[tray tooltip] invoke failed:", e));
@@ -1513,6 +1520,20 @@ export function AppInitializer() {
         setBitPerfect(true);
         showToast(i18n.t("common:output.bitPerfectOn"));
       }
+    },
+    milkTakeover: () => {
+      if (!store.get(tvModeAtom)) store.set(milkTakeoverAtom, (on) => !on);
+    },
+    milkBackground: () => {
+      if (!store.get(tvModeAtom)) store.set(milkBackgroundAtom, (on) => !on);
+    },
+    milkNext: () => store.set(milkSkipAtom, (n) => n + 1),
+    milkBlock: () => {
+      const preset = store.get(milkPresetAtom);
+      if (!preset) return;
+      store.set(milkBlockedAtom, [...store.get(milkBlockedAtom), preset]);
+      store.set(milkSkipAtom, (n) => n + 1);
+      showToast(i18n.t("browse:milk.blocked"));
     },
     toggleShortcuts: () => {
       window.dispatchEvent(new CustomEvent("toggle-shortcuts"));

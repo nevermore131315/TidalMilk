@@ -73,6 +73,11 @@
     "selectDevice": "Gerät auswählen",
     "shortcuts": "Tastenkürzel"
   },
+  "milk": {
+    "background": "Visualizer im Hintergrund",
+    "takeover": "Visualizer im Vollbild",
+    "blocked": "Dieses Visual wird nicht mehr gezeigt"
+  },
   "shortcuts": {
     "title": "Tastenkürzel",
     "fixed": "Nicht änderbar",
@@ -98,9 +103,13 @@
       "zoomReset": "Zoom auf 100 % zurücksetzen",
       "toggleExclusive": "Exklusive Ausgabe an / aus",
       "toggleBitPerfect": "Bitperfekt-Modus an / aus",
+      "milkTakeover": "Visualizer im Vollbild",
+      "milkBackground": "Visualizer im Hintergrund an / aus",
+      "milkNext": "Nächstes Visual",
+      "milkBlock": "Dieses Visual nie wieder zeigen",
       "toggleShortcuts": "Tastenkürzel anzeigen",
       "closeWindow": "Fenster schließen",
-      "quitApp": "SONE beenden"
+      "quitApp": "TidalMilk beenden"
     },
     "keys": {
       "ctrl": "Strg",

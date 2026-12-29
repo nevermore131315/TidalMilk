@@ -188,7 +188,7 @@ pub fn private_registry_path(
     active_appimage?;
     Some(
         cache_dir?
-            .join("sone")
+            .join("tidalmilk")
             .join(format!("gstreamer-registry-{}.bin", std::env::consts::ARCH)),
     )
 }
@@ -228,7 +228,7 @@ mod tests {
         assert_eq!(
             private_registry_path(Some(Path::new("/a/SONE.AppImage")), Some(cache)),
             Some(PathBuf::from(format!(
-                "/home/u/.cache/sone/gstreamer-registry-{}.bin",
+                "/home/u/.cache/tidalmilk/gstreamer-registry-{}.bin",
                 std::env::consts::ARCH
             )))
         );

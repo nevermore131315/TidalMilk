@@ -214,7 +214,7 @@ describe.each(translated)("translation: %s", (code) => {
 describe.each(LANGUAGES.map((l) => l.code))("brand names: %s", (code) => {
   it(`writes TIDAL in capitals (${code})`, () => {
     const wrong = Object.entries(textsOf(code)).filter(([, text]) =>
-      text.includes("Tidal"),
+      text.replace(/TidalMilk/g, "").includes("Tidal"),
     );
     expect(wrong).toEqual([]);
   });

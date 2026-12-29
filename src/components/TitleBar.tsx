@@ -98,7 +98,7 @@ export default function TitleBar() {
   return (
     <div
       data-tauri-drag-region
-      className="flex items-center justify-between bg-th-surface border-b border-th-border-subtle select-none shrink-0"
+      className="title-bar relative flex items-center justify-between bg-th-surface border-b border-th-border-subtle select-none shrink-0"
       style={{ height: TITLEBAR_HEIGHT }}
     >
       {/* Left zone: app icon + wordmark + accent indicator (also draggable) */}
@@ -121,7 +121,7 @@ export default function TitleBar() {
             isFocused ? "opacity-100" : "opacity-50"
           }`}
         >
-          SONE
+          TidalMilk
         </span>
         <span
           className={`w-1.5 h-1.5 rounded-full bg-th-accent shrink-0 pointer-events-none transition-opacity ${

@@ -8,6 +8,8 @@ import {
   Settings,
   Info,
   Tv,
+  Sparkles,
+  Expand,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -25,6 +27,7 @@ import {
 } from "../atoms/playback";
 import { currentUserAvatarAtom } from "../atoms/auth";
 import { tvModeAtom } from "../atoms/tv";
+import { milkBackgroundAtom, milkTakeoverAtom } from "../atoms/visualizer";
 import { useToast } from "../contexts/ToastContext";
 import {
   ACTION_REGISTRY,
@@ -185,6 +188,9 @@ export default function UserMenu() {
     DISMISS_PRIORITY.modal,
   );
 
+  const [milkBackground, setMilkBackground] = useAtom(milkBackgroundAtom);
+  const setMilkTakeover = useSetAtom(milkTakeoverAtom);
+
   const menuItemClass =
     "w-full flex items-center gap-3 px-4 py-2.5 text-[13px] text-th-text-secondary hover:text-th-text-primary hover:bg-th-border-subtle transition-colors";
 
@@ -323,6 +329,26 @@ export default function UserMenu() {
               <Toggle on={bitPerfect} />
             </button>
           )}
+
+          {/* ── Visualizer ── */}
+          <button
+            onClick={() => setMilkBackground(!milkBackground)}
+            className={menuItemClass}
+          >
+            <Sparkles size={16} />
+            <span className="flex-1 text-left">{t("milk.background")}</span>
+            <Toggle on={milkBackground} />
+          </button>
+          <button
+            onClick={() => {
+              setOpen(false);
+              setMilkTakeover(true);
+            }}
+            className={menuItemClass}
+          >
+            <Expand size={16} />
+            <span className="flex-1 text-left">{t("milk.takeover")}</span>
+          </button>
 
           {/* ── Settings ── */}
           <div className="border-t border-th-border-subtle my-1" />

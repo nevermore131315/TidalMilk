@@ -1,0 +1,112 @@
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+import { createStore, Provider } from "jotai";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
+const mocks = vi.hoisted(() => ({
+  invoke: vi.fn(),
+  setFullscreen: vi.fn(() => Promise.resolve()),
+  isFullscreen: vi.fn(() => Promise.resolve(false)),
+  loadPreset: vi.fn(),
+  render: vi.fn(),
+  createVisualizer: vi.fn(),
+}));
+vi.mock("@tauri-apps/api/core", () => ({ invoke: mocks.invoke }));
+vi.mock("@tauri-apps/api/window", () => ({
+  getCurrentWindow: () => ({
+    setFullscreen: mocks.setFullscreen,
+    isFullscreen: mocks.isFullscreen,
+  }),
+}));
+vi.mock("butterchurn", () => ({
+  default: { createVisualizer: mocks.createVisualizer },
+}));
+vi.mock("butterchurn-presets", () => ({
+  default: { getPresets: () => ({ one: {}, two: {}, three: {} }) },
+}));
+
+import MilkLayer from "./MilkLayer";
+import {
+  milkBackgroundAtom,
+  milkPresetAtom,
+  milkSkipAtom,
+  milkTakeoverAtom,
+} from "../atoms/visualizer";
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  mocks.isFullscreen.mockResolvedValue(false);
+  const frame = new Uint8Array(2048).fill(200, 0, 1024).fill(100, 1024);
+  mocks.invoke.mockResolvedValue(frame.buffer);
+  mocks.createVisualizer.mockReturnValue({
+    loadPreset: mocks.loadPreset,
+    render: mocks.render,
+    setRendererSize: vi.fn(),
+  });
+});
+afterEach(cleanup);
+
+function show() {
+  const store = createStore();
+  store.set(milkBackgroundAtom, false);
+  render(
+    <Provider store={store}>
+      <MilkLayer />
+    </Provider>,
+  );
+  return store;
+}
+
+it("draws nothing and asks for no audio while off", () => {
+  show();
+  expect(screen.queryByTestId("milk-canvas")).toBeNull();
+  expect(mocks.invoke).not.toHaveBeenCalled();
+});
+
+it("feeds the player's own samples to the visualizer, without an AudioContext", async () => {
+  const store = show();
+  act(() => store.set(milkBackgroundAtom, true));
+  await waitFor(() => {
+    const levels = mocks.render.mock.lastCall?.[0].audioLevels;
+    expect(levels?.timeByteArrayL[0]).toBe(200);
+    expect(levels?.timeByteArrayR[0]).toBe(100);
+    expect(levels?.timeByteArray[0]).toBe(150);
+  });
+  expect(mocks.createVisualizer.mock.calls[0][0]).toBeNull();
+  expect(mocks.setFullscreen).not.toHaveBeenCalled();
+});
+
+it("changes the visual on request", async () => {
+  const store = show();
+  act(() => store.set(milkBackgroundAtom, true));
+  await waitFor(() => expect(store.get(milkPresetAtom)).not.toBeNull());
+  const before = store.get(milkPresetAtom);
+  act(() => store.set(milkSkipAtom, (n) => n + 1));
+  expect(store.get(milkPresetAtom)).not.toBe(before);
+});
+
+it("goes fullscreen for a takeover, and Escape puts everything back", async () => {
+  const store = show();
+  act(() => store.set(milkBackgroundAtom, true));
+  await waitFor(() => expect(mocks.createVisualizer).toHaveBeenCalled());
+  act(() => store.set(milkTakeoverAtom, true));
+  await waitFor(() => expect(mocks.setFullscreen).toHaveBeenCalledWith(true));
+  act(() => {
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+  });
+  expect(store.get(milkTakeoverAtom)).toBe(false);
+  expect(mocks.setFullscreen).toHaveBeenLastCalledWith(false);
+  // Same picture carries on behind the interface.
+  expect(screen.getByTestId("milk-canvas")).toBeTruthy();
+  expect(mocks.createVisualizer).toHaveBeenCalledTimes(1);
+});
+
+it("leaves a window that was already fullscreen the way it was", async () => {
+  mocks.isFullscreen.mockResolvedValue(true);
+  const store = show();
+  act(() => store.set(milkTakeoverAtom, true));
+  await waitFor(() => expect(mocks.isFullscreen).toHaveBeenCalled());
+  await act(async () => {});
+  act(() => store.set(milkTakeoverAtom, false));
+  expect(mocks.setFullscreen).not.toHaveBeenCalled();
+  expect(screen.queryByTestId("milk-canvas")).toBeNull();
+});

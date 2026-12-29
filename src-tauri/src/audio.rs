@@ -820,6 +820,43 @@ fn parse_pcm_format(caps: &gst::CapsRef) -> Option<PcmFormat> {
     })
 }
 
+/// Normal output: copies what enters `element` for the visualizer, timed by the
+/// pipeline clock, which the audio sink drives by what has actually played.
+fn tap_pipeline_for_visualizer(pipe: &gst::Pipeline, element: &gst::Element) {
+    let Some(pad) = element.static_pad("sink") else {
+        return;
+    };
+    let pipe = pipe.downgrade();
+    pad.add_probe(gst::PadProbeType::BUFFER, move |pad, info| {
+        if !crate::visualizer::wanted() {
+            return gst::PadProbeReturn::Ok;
+        }
+        let Some(gst::PadProbeData::Buffer(ref buffer)) = info.data else {
+            return gst::PadProbeReturn::Ok;
+        };
+        let format = pad.current_caps().and_then(|c| parse_pcm_format(&c));
+        let (Some(format), Ok(map)) = (format, buffer.map_readable()) else {
+            return gst::PadProbeReturn::Ok;
+        };
+        let due = pad
+            .sticky_event::<gst::event::Segment>(0)
+            .and_then(|e| e.segment().downcast_ref::<gst::ClockTime>()?.to_running_time(buffer.pts()));
+        let played = pipe.upgrade().and_then(|p| p.current_running_time());
+        let delay = match (due, played) {
+            (Some(due), Some(played)) => due.saturating_sub(played),
+            _ => gst::ClockTime::ZERO,
+        };
+        crate::visualizer::push(
+            &map,
+            &format.gst_format,
+            format.sample_rate,
+            format.channels,
+            delay.into(),
+        );
+        gst::PadProbeReturn::Ok
+    });
+}
+
 #[cfg(target_os = "linux")]
 fn gst_format_to_alsa(gst_format: &str) -> alsa::pcm::Format {
     match gst_format {
@@ -1832,6 +1869,22 @@ fn spawn_alsa_writer(
                 }
             }
 
+            /// Before the volume is applied, so quiet listening still moves the
+            /// picture. What the DAC still holds plays first: that is the delay.
+            fn tap_for_visualizer(pcm: &alsa::PCM, data: &[u8], fmt: &PcmFormat) {
+                if !crate::visualizer::wanted() || fmt.sample_rate == 0 {
+                    return;
+                }
+                let queued = pcm.delay().unwrap_or(0).max(0) as f64;
+                crate::visualizer::push(
+                    data,
+                    &fmt.gst_format,
+                    fmt.sample_rate,
+                    fmt.channels,
+                    std::time::Duration::from_secs_f64(queued / fmt.sample_rate as f64),
+                );
+            }
+
             /// Scale raw PCM samples in-place by a volume multiplier.
             fn apply_volume(data: &mut [u8], fmt: &PcmFormat, vol: f32) {
                 if (vol - 1.0).abs() < f32::EPSILON {
@@ -2004,6 +2057,7 @@ fn spawn_alsa_writer(
                         }
                         resolve_pending(&mut pending_promotion_from, &current_fmt);
                         let vol = f32::from_bits(combined_vol.load(Ordering::Relaxed));
+                        tap_for_visualizer(&pcm, &chunk.data, &current_fmt);
                         apply_volume(&mut chunk.data, &current_fmt, vol);
                         match write_bytes(&pcm, &chunk.data, &current_fmt, &frames_written, &silence_buf, &stop) {
                             Ok(()) => {}
@@ -2156,7 +2210,8 @@ fn spawn_alsa_writer(
                                     }
                                     resolve_pending(&mut pending_promotion_from, &current_fmt);
                                     let vol = f32::from_bits(combined_vol.load(Ordering::Relaxed));
-                                    apply_volume(&mut chunk.data, &current_fmt, vol);
+                                    tap_for_visualizer(&pcm, &chunk.data, &current_fmt);
+                        apply_volume(&mut chunk.data, &current_fmt, vol);
                                     match write_bytes(&pcm, &chunk.data, &current_fmt, &frames_written, &silence_buf, &stop) {
                                         Ok(()) => {}
                                         Err(WRITE_STOPPED) => break 'main,
@@ -3333,6 +3388,7 @@ impl AudioPlayer {
                                     &sink,
                                 ])
                                 .map_err(|e| format!("Failed to link chain: {e}"))?;
+                                tap_pipeline_for_visualizer(&pipe, &norm_vol);
 
                                 // N2: connect notify::active-pad BEFORE requesting sink_0.
                                 // gstconcat fires `notify` synchronously inside
@@ -6672,5 +6728,28 @@ mod proxy_source_tests {
                 ));
             }
         }
+    }
+
+    /// A real pipeline, played in real time: the visualizer has to see the tone
+    /// that is playing, and the samples have to reach the sink untouched.
+    #[test]
+    fn the_visualizer_sees_what_the_pipeline_plays() {
+        gst::init().unwrap();
+        let pipe = gst::parse::launch(
+            "audiotestsrc wave=square freq=100 volume=0.5 num-buffers=60 \
+             ! audio/x-raw,format=S16LE,rate=48000,channels=2 \
+             ! volume name=v ! fakesink sync=true",
+        )
+        .unwrap()
+        .downcast::<gst::Pipeline>()
+        .unwrap();
+        tap_pipeline_for_visualizer(&pipe, &pipe.by_name("v").unwrap());
+        crate::visualizer::request_for_test();
+        pipe.set_state(gst::State::Playing).unwrap();
+        std::thread::sleep(std::time::Duration::from_millis(500));
+        let frame = crate::visualizer::request_for_test();
+        pipe.set_state(gst::State::Null).unwrap();
+        let loud = frame.iter().filter(|b| b.abs_diff(128) > 50).count();
+        assert!(loud > frame.len() * 9 / 10, "{loud} of {}", frame.len());
     }
 }

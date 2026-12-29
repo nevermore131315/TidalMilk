@@ -219,7 +219,7 @@ pub fn setup(app: &tauri::App) {
 
     let tray = SoneTray {
         app_handle: app.handle().clone(),
-        tooltip: "Sone".into(),
+        tooltip: "TidalMilk".into(),
         icon,
     };
 

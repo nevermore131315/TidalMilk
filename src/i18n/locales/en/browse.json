@@ -73,6 +73,11 @@
     "selectDevice": "Select device",
     "shortcuts": "Shortcuts"
   },
+  "milk": {
+    "background": "Visualizer background",
+    "takeover": "Fullscreen visualizer",
+    "blocked": "You won't see that visual again"
+  },
   "shortcuts": {
     "title": "Keyboard Shortcuts",
     "fixed": "Not rebindable",
@@ -98,9 +103,13 @@
       "zoomReset": "Reset zoom to 100%",
       "toggleExclusive": "Toggle exclusive output",
       "toggleBitPerfect": "Toggle bit-perfect mode",
+      "milkTakeover": "Fullscreen visualizer",
+      "milkBackground": "Visualizer background on / off",
+      "milkNext": "Next visual",
+      "milkBlock": "Never show this visual again",
       "toggleShortcuts": "Show keyboard shortcuts",
       "closeWindow": "Close window",
-      "quitApp": "Quit SONE"
+      "quitApp": "Quit TidalMilk"
     },
     "keys": {
       "ctrl": "Ctrl",

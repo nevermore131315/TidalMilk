@@ -113,7 +113,11 @@ pub fn serialize_sidecar(s: &Sidecar) -> String {
 pub fn read_sidecar(config_dir: &Path) -> Sidecar {
     std::fs::read_to_string(sidecar_path(config_dir))
         .map(|body| parse_sidecar(&body))
-        .unwrap_or_default()
+        // First launch. Auto draws on the CPU on NVIDIA, too slow for visuals.
+        .unwrap_or(Sidecar {
+            mode: RenderMode::Gpu,
+            ..Sidecar::default()
+        })
 }
 
 pub fn write_sidecar(config_dir: &Path, s: &Sidecar) -> bool {
@@ -595,8 +599,12 @@ mod tests {
             parse_sidecar("mode=banana\nwhat=ever\n\n=\n"),
             Sidecar::default()
         );
+    }
+
+    #[test]
+    fn a_first_launch_draws_on_the_gpu() {
         let dir = tempfile::tempdir().unwrap();
-        assert_eq!(read_sidecar(dir.path()), Sidecar::default());
+        assert_eq!(read_sidecar(dir.path()).mode, RenderMode::Gpu);
     }
 
     #[test]

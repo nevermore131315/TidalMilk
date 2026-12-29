@@ -74,7 +74,8 @@ pub async fn check_for_update(state: State<'_, AppState>) -> Result<UpdateInfo, 
         .unwrap_or_default()
         .to_string();
 
-    let available = is_update_available(&current, tag);
+    // SONE's releases are not TidalMilk's: installing one would replace the fork.
+    let available = !crate::FORK && is_update_available(&current, tag);
     Ok(UpdateInfo {
         appimage_updatable: appimage_updatable(
             crate::updater::active_appimage().is_some(),

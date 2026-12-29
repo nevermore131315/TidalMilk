@@ -5,7 +5,7 @@ const MESSAGE = "Move this text to src/i18n/locales/en";
 
 // Words that stay the same in every language.
 const NAMES = [
-  "SONE|TIDAL|Last\\.fm|Libre\\.fm|ListenBrainz|Discord",
+  "TidalMilk|SONE|TIDAL|Last\\.fm|Libre\\.fm|ListenBrainz|Discord",
   "[Ff]acebook|[Ii]nstagram|[Tt]ik[Tt]ok|[Ss]napchat|[Xx]",
   "FLAC|AAC|MQA|PCM|ALSA|DAC|MCP|OBS|PKCE|GPU|CPU|EP",
   "Hi-Res|HI-RES|Lossless|LOSSLESS|High|HIGH|LOW",

@@ -14,6 +14,8 @@ import {
   maximizedPlayerAtom,
 } from "../atoms/ui";
 import MaximizedPlayer from "./MaximizedPlayer";
+import MilkLayer from "./MilkLayer";
+import { milkTakeoverAtom, milkVisibleAtom } from "../atoms/visualizer";
 import { currentVideoAtom, videoExpandedAtom } from "../atoms/video";
 import { useMiniplayerEmitter } from "../hooks/useMiniplayerEmitter";
 import { useScrollRestoration } from "../hooks/useScrollRestoration";
@@ -39,6 +41,11 @@ export default function Layout({ children }: LayoutProps) {
   // Hide the audio chrome only while the overlay is actually showing; when the
   // video is minimized the normal view + player bar return (video keeps playing).
   const overlayShowing = currentVideo && videoExpanded;
+  const milkVisible = useAtomValue(milkVisibleAtom);
+  const milkTakeover = useAtomValue(milkTakeoverAtom);
+  // Invisible, not `hidden` like under a video: display:none would throw away
+  // the scroll position of whatever page was open.
+  const chromeClass = milkTakeover ? "invisible" : "";
   // `false` = custom titlebar shown; `true` = native OS chrome (escape hatch)
   const nativeChrome = useAtomValue(decorationsAtom);
   const hideTitleBar = useAtomValue(hideTitleBarAtom);
@@ -118,8 +125,15 @@ export default function Layout({ children }: LayoutProps) {
   }, []);
 
   return (
-    <div className="relative flex flex-col h-full w-full bg-th-overlay text-th-text-primary overflow-hidden">
-      {!nativeChrome && !hideTitleBar && <TitleBar />}
+    <div
+      className={`relative flex flex-col h-full w-full bg-th-overlay text-th-text-primary overflow-hidden ${milkVisible ? "milk-on" : ""}`}
+    >
+      <MilkLayer />
+      {!nativeChrome && !hideTitleBar && (
+        <div className={`contents ${chromeClass}`}>
+          <TitleBar />
+        </div>
+      )}
       {/* The same bar `AppChrome` puts above the login screen. A proxy that
           blocks or that nothing comes back through refuses every request, so it
           has to be reachable from inside the app too — and the authenticated
@@ -134,10 +148,10 @@ export default function Layout({ children }: LayoutProps) {
           layers from compositing entirely. `contents` keeps the wrapper layout-neutral
           for the fixed-positioned chrome when no video is playing. */}
       <div
-        className={`flex flex-1 overflow-hidden ${overlayShowing ? "hidden" : ""}`}
+        className={`relative flex flex-1 overflow-hidden ${overlayShowing ? "hidden" : chromeClass}`}
       >
         <Sidebar />
-        <div className="flex-1 flex flex-col min-w-0 bg-th-base">
+        <div className="flex-1 flex flex-col min-w-0 bg-th-base milk-glass-page">
           <Header />
           <div
             ref={setScrollNode}
@@ -167,7 +181,7 @@ export default function Layout({ children }: LayoutProps) {
           </div>
         </div>
       </div>
-      <div className={overlayShowing ? "hidden" : "contents"}>
+      <div className={overlayShowing ? "hidden" : `contents ${chromeClass}`}>
         <NowPlayingDrawer />
         {maximized && <MaximizedPlayer />}
         <PlayerBar />

@@ -11,6 +11,7 @@ mod embedded_config;
 mod embedded_lastfm;
 mod embedded_librefm;
 mod error;
+mod visualizer;
 mod idle_inhibit;
 mod language;
 pub mod logging;
@@ -53,7 +54,6 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::Arc;
 use std::time::{SystemTime, UNIX_EPOCH};
 use tauri::{Emitter, Listener, Manager};
-use tauri_plugin_deep_link::DeepLinkExt;
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Shortcut, ShortcutState};
 use tidal_api::{AuthTokens, TidalClient};
 use tokio::sync::Mutex;
@@ -308,8 +308,11 @@ pub struct AppState {
 /// all; this returns `None` there instead, so the startup scrub simply does
 /// nothing rather than reading a sidecar from the working directory.
 pub fn config_dir_for_env() -> Option<std::path::PathBuf> {
-    dirs::config_dir().map(|d| d.join("sone"))
+    dirs::config_dir().map(|d| d.join("tidalmilk"))
 }
+
+/// TidalMilk is a fork of SONE; its releases don't come from SONE's repository.
+pub const FORK: bool = true;
 
 pub fn now_secs() -> u64 {
     SystemTime::now()
@@ -339,7 +342,7 @@ impl AppState {
     fn new(app_handle: tauri::AppHandle) -> Self {
         // Get config dir
         let mut config_dir = dirs::config_dir().unwrap_or_else(|| PathBuf::from("."));
-        config_dir.push("sone");
+        config_dir.push("tidalmilk");
         fs::create_dir_all(&config_dir).ok();
 
         let settings_path = config_dir.join("settings.json");
@@ -735,10 +738,8 @@ pub fn run() {
             )?;
             // Deep link: register tidal:// scheme handler
             app.handle().plugin(tauri_plugin_deep_link::init())?;
-            #[cfg(target_os = "linux")]
-            if let Err(e) = app.deep_link().register_all() {
-                log::warn!("Deep link registration failed: {e}");
-            }
+            // Not registered as the tidal:// handler: that would take the links
+            // away from an installed SONE.
 
             app.manage(tray::TrayLabelsState::default());
             app.manage(AppState::new(app.handle().clone()));
@@ -1093,6 +1094,7 @@ pub fn run() {
             }
         })
         .invoke_handler(tauri::generate_handler![
+            visualizer::visualizer_frame,
             // language
             language::get_system_languages,
             language::set_language,
