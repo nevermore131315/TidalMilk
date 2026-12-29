@@ -3,6 +3,7 @@ import { useAtomValue, useSetAtom, useStore } from "jotai";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import {
+  milkBackAtom,
   milkBlockedAtom,
   milkPresetAtom,
   milkSkipAtom,
@@ -49,15 +50,21 @@ async function startVisualizer(
   });
 
   let changedAt = 0;
-  const showNext = (blend: number) => {
-    changedAt = performance.now();
-    const name = deck.next(store.get(milkBlockedAtom));
+  const show = (name: string | null, blend: number) => {
     if (!name) return;
+    changedAt = performance.now();
     visualizer.loadPreset(presets[name], blend);
     store.set(milkPresetAtom, name);
   };
+  const showNext = (blend: number) =>
+    show(deck.next(store.get(milkBlockedAtom)), blend);
   showNext(0);
-  const unsubscribe = store.sub(milkSkipAtom, () => showNext(BLEND_SECONDS));
+  const unsubscribeSkip = store.sub(milkSkipAtom, () =>
+    showNext(BLEND_SECONDS),
+  );
+  const unsubscribeBack = store.sub(milkBackAtom, () =>
+    show(deck.back(store.get(milkBlockedAtom)), BLEND_SECONDS),
+  );
 
   const left = new Uint8Array(FRAME_SAMPLES).fill(128);
   const right = new Uint8Array(FRAME_SAMPLES).fill(128);
@@ -106,7 +113,8 @@ async function startVisualizer(
 
   return () => {
     cancelAnimationFrame(raf);
-    unsubscribe();
+    unsubscribeSkip();
+    unsubscribeBack();
     store.set(milkPresetAtom, null);
     // Browsers cap live WebGL contexts; toggling would otherwise use them up.
     canvas

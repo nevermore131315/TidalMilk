@@ -22,6 +22,7 @@ export const ACTION_IDS = [
   "milkTakeover",
   "milkBackground",
   "milkNext",
+  "milkBack",
   "milkBlock",
   "toggleShortcuts",
   "closeWindow",
@@ -125,6 +126,7 @@ export const ACTION_REGISTRY: readonly ActionMeta[] = [
     repeatable: false,
   },
   { id: "milkNext", default: c("KeyN"), repeatable: false },
+  { id: "milkBack", default: c("KeyB"), repeatable: false },
   { id: "milkBlock", default: c("KeyX"), repeatable: false },
   {
     id: "toggleShortcuts",

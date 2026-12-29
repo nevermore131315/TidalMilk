@@ -101,6 +101,7 @@ import { useMcpBridge } from "../hooks/useMcpBridge";
 import { useOverlayBridge } from "../hooks/useOverlayBridge";
 import { useMprisFullscreen } from "../hooks/useMprisFullscreen";
 import {
+  milkBackAtom,
   milkBackgroundAtom,
   milkBlockedAtom,
   milkPresetAtom,
@@ -1528,6 +1529,7 @@ export function AppInitializer() {
       if (!store.get(tvModeAtom)) store.set(milkBackgroundAtom, (on) => !on);
     },
     milkNext: () => store.set(milkSkipAtom, (n) => n + 1),
+    milkBack: () => store.set(milkBackAtom, (n) => n + 1),
     milkBlock: () => {
       const preset = store.get(milkPresetAtom);
       if (!preset) return;

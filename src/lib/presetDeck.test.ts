@@ -31,6 +31,23 @@ describe("PresetDeck", () => {
     expect(NAMES).toContain(new PresetDeck(NAMES).next(NAMES));
   });
 
+  it("goes back, then forward again over the same presets", () => {
+    const deck = new PresetDeck(NAMES);
+    const [a, b, c] = deal(deck, 3);
+    expect(deck.back([])).toBe(b);
+    expect(deck.back([])).toBe(a);
+    expect(deck.back([])).toBeNull();
+    expect(deal(deck, 2)).toEqual([b, c]);
+    expect([a, b, c]).not.toContain(deck.next([]));
+  });
+
+  it("never goes back or forward to a blocked preset", () => {
+    const deck = new PresetDeck(NAMES);
+    const [a, b, c] = deal(deck, 3);
+    expect(deck.back([b!])).toBe(a);
+    expect(deck.next([b!, c!])).not.toBe(c);
+  });
+
   it("copes with one preset and with none", () => {
     expect(deal(new PresetDeck(["a"]), 2)).toEqual(["a", "a"]);
     expect(new PresetDeck([]).next([])).toBeNull();

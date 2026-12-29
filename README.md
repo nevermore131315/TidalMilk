@@ -8,6 +8,7 @@
 | `Shift+V` | Visualizer behind the interface, on / off |
 | `V` | Visualizer fullscreen, interface gone. `V`, `Esc` or a double-click brings it back |
 | `N` | Next visual (they also change every 30 s) |
+| `B` | Previous visual |
 | `X` | Never show this visual again |
 
 All four can be rebound under **Shortcuts**. Install or update for the current user: `./scripts/install-local.sh`

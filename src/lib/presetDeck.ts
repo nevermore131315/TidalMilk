@@ -1,10 +1,15 @@
+const HISTORY_LIMIT = 100;
+
 /**
  * Deals presets like a shuffled deck: every allowed preset is shown once before
  * any repeats, and a reshuffle never opens with the one that just played.
+ * Keeps a history: after going back, `next` retraces it before dealing again.
  */
 export class PresetDeck {
   private queue: string[] = [];
   private last: string | null = null;
+  private past: string[] = [];
+  private future: string[] = [];
 
   constructor(
     private readonly names: readonly string[],
@@ -20,10 +25,27 @@ export class PresetDeck {
       banned.clear();
       allowed = [...this.names];
     }
+    if (this.last !== null)
+      this.past = [...this.past, this.last].slice(-HISTORY_LIMIT);
+    this.future = this.future.filter((n) => !banned.has(n));
+    const undone = this.future.pop();
+    if (undone !== undefined) return (this.last = undone);
     this.queue = this.queue.filter((n) => !banned.has(n));
     if (this.queue.length === 0) this.queue = this.shuffle(allowed);
     this.last = this.queue.shift() ?? null;
     return this.last;
+  }
+
+  /** The preset shown before this one, skipping any blocked since; null, and
+   *  no change, when there is nothing to go back to. */
+  back(blocked: readonly string[]): string | null {
+    const past = this.past.filter((n) => !blocked.includes(n));
+    const previous = past.pop();
+    if (previous === undefined) return null;
+    if (this.last !== null) this.future.push(this.last);
+    this.past = past;
+    this.last = previous;
+    return previous;
   }
 
   private shuffle(names: string[]): string[] {

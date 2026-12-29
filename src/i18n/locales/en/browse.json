@@ -106,6 +106,7 @@
       "milkTakeover": "Fullscreen visualizer",
       "milkBackground": "Visualizer background on / off",
       "milkNext": "Next visual",
+      "milkBack": "Previous visual",
       "milkBlock": "Never show this visual again",
       "toggleShortcuts": "Show keyboard shortcuts",
       "closeWindow": "Close window",

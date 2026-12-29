@@ -26,6 +26,7 @@ vi.mock("butterchurn-presets", () => ({
 
 import MilkLayer from "./MilkLayer";
 import {
+  milkBackAtom,
   milkBackgroundAtom,
   milkPresetAtom,
   milkSkipAtom,
@@ -82,6 +83,19 @@ it("changes the visual on request", async () => {
   const before = store.get(milkPresetAtom);
   act(() => store.set(milkSkipAtom, (n) => n + 1));
   expect(store.get(milkPresetAtom)).not.toBe(before);
+});
+
+it("goes back to the visual before, and stays put when there is none", async () => {
+  const store = show();
+  act(() => store.set(milkBackgroundAtom, true));
+  await waitFor(() => expect(store.get(milkPresetAtom)).not.toBeNull());
+  const first = store.get(milkPresetAtom);
+  act(() => store.set(milkSkipAtom, (n) => n + 1));
+  act(() => store.set(milkBackAtom, (n) => n + 1));
+  expect(store.get(milkPresetAtom)).toBe(first);
+  act(() => store.set(milkBackAtom, (n) => n + 1));
+  expect(store.get(milkPresetAtom)).toBe(first);
+  expect(mocks.loadPreset).toHaveBeenCalledTimes(3);
 });
 
 it("goes fullscreen for a takeover, and Escape puts everything back", async () => {
