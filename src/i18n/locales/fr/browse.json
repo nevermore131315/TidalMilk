@@ -76,7 +76,16 @@
   "milk": {
     "background": "Visualiseur en arrière-plan",
     "takeover": "Visualiseur en plein écran",
-    "blocked": "Ce visuel ne sera plus affiché"
+    "blocked": "Ce visuel ne sera plus affiché",
+    "held": "Ce visuel reste affiché",
+    "released": "Les visuels changent à nouveau",
+    "hints": {
+      "next": "Suivant",
+      "back": "Précédent",
+      "hold": "Garder",
+      "block": "Plus jamais",
+      "exit": "Quitter"
+    }
   },
   "shortcuts": {
     "title": "Raccourcis clavier",
@@ -107,6 +116,7 @@
       "milkBackground": "Visualiseur en arrière-plan : oui / non",
       "milkNext": "Visuel suivant",
       "milkBack": "Visuel précédent",
+      "milkHold": "Garder ce visuel / le laisser changer",
       "milkBlock": "Ne plus jamais afficher ce visuel",
       "toggleShortcuts": "Afficher les raccourcis clavier",
       "closeWindow": "Fermer la fenêtre",

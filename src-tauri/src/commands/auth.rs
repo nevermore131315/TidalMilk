@@ -406,6 +406,60 @@ pub async fn complete_pkce_auth(
     Ok(tokens)
 }
 
+/// Whether SONE is installed for this user, so its login can be offered.
+#[tauri::command]
+pub fn has_sone_install() -> bool {
+    crate::sone_login::installed()
+}
+
+/// Sign in with a copy of SONE's login. Both apps then work independently:
+/// signing out only forgets the tokens of the app it is done in.
+#[tauri::command]
+pub async fn use_sone_login(
+    state: State<'_, AppState>,
+    app: AppHandle,
+) -> Result<AuthTokens, SoneError> {
+    log::debug!("[use_sone_login]");
+    let login = crate::sone_login::find()?;
+    let mut client = state.tidal_client.lock().await;
+
+    // Saved before the check: checking may refresh the tokens, and that saves
+    // the new ones into these settings.
+    let (before, settings) = state.update_settings_or_reset(|s| {
+        let before = s.clone();
+        s.auth_tokens = login.auth_tokens;
+        s.auth_method = login.auth_method;
+        s.client_id = login.client_id;
+        s.client_secret = login.client_secret;
+        s.legacy_auth_notice_count = 0;
+        (before, s.clone())
+    })?;
+    let (id, secret) = resolve_credentials(&settings);
+    client.set_credentials(&id, &secret);
+    client.tokens = settings.auth_tokens;
+
+    let user_id = match client.get_session_info().await {
+        Ok(user_id) => user_id,
+        Err(e) => {
+            log::warn!("[use_sone_login] TIDAL refused the login: {}", e.log_safe());
+            client.end_session();
+            state.update_settings(|s| {
+                s.auth_tokens = None;
+                s.auth_method = before.auth_method;
+                s.client_id = before.client_id;
+                s.client_secret = before.client_secret;
+            })?;
+            return Err(e);
+        }
+    };
+    let mut tokens = client.tokens.clone().ok_or(SoneError::NotAuthenticated)?;
+    tokens.user_id = Some(user_id);
+
+    restore_session_services(&app).await;
+
+    Ok(tokens)
+}
+
 #[tauri::command]
 pub async fn logout(state: State<'_, AppState>) -> Result<(), SoneError> {
     log::debug!("[logout]");

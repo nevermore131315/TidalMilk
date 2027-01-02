@@ -29,6 +29,14 @@ impl Crypto {
         Ok(Self { cipher })
     }
 
+    /// The cipher for an existing key file, without touching the keyring.
+    pub fn from_key_file(path: &Path) -> Result<Self, SoneError> {
+        let mut raw_key = load_key_from_file(path)?;
+        let cipher = Aes256Gcm::new(aes_gcm::Key::<Aes256Gcm>::from_slice(&raw_key));
+        raw_key.zeroize();
+        Ok(Self { cipher })
+    }
+
     #[cfg(test)]
     pub fn for_tests() -> Self {
         Self {

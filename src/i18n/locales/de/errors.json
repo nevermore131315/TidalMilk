@@ -15,7 +15,8 @@
       "loginWindow": "Anmeldefenster konnte nicht geöffnet werden: {{detail}}",
       "loginWindowSetup": "Anmeldefenster konnte nicht eingerichtet werden: {{detail}}",
       "noCredentialsFound": "Im eingefügten Text wurden keine Zugangsdaten oder Tokens gefunden.",
-      "pkceMissing": "Diese SONE-Version enthält keine PKCE-Zugangsdaten"
+      "pkceMissing": "Diese SONE-Version enthält keine PKCE-Zugangsdaten",
+      "soneLogin": "Kein angemeldetes SONE gefunden. Melde dich zuerst in SONE an oder direkt hier."
     },
     "overlay": {
       "hostEmpty": "Der Host darf nicht leer sein",

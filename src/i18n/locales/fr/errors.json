@@ -15,7 +15,8 @@
       "loginWindow": "Impossible de créer la fenêtre de connexion : {{detail}}",
       "loginWindowSetup": "Impossible de configurer la fenêtre de connexion : {{detail}}",
       "noCredentialsFound": "Aucun identifiant ni jeton trouvé dans le texte collé.",
-      "pkceMissing": "Cette version de SONE ne contient pas d’identifiants PKCE"
+      "pkceMissing": "Cette version de SONE ne contient pas d’identifiants PKCE",
+      "soneLogin": "Aucun SONE connecté n’a été trouvé. Connectez-vous d’abord dans SONE, ou ici."
     },
     "overlay": {
       "hostEmpty": "L’hôte ne peut pas être vide",

@@ -76,7 +76,16 @@
   "milk": {
     "background": "Visualizer im Hintergrund",
     "takeover": "Visualizer im Vollbild",
-    "blocked": "Dieses Visual wird nicht mehr gezeigt"
+    "blocked": "Dieses Visual wird nicht mehr gezeigt",
+    "held": "Dieses Visual bleibt",
+    "released": "Visuals wechseln wieder",
+    "hints": {
+      "next": "Weiter",
+      "back": "Zurück",
+      "hold": "Halten",
+      "block": "Nie wieder",
+      "exit": "Beenden"
+    }
   },
   "shortcuts": {
     "title": "Tastenkürzel",
@@ -107,6 +116,7 @@
       "milkBackground": "Visualizer im Hintergrund an / aus",
       "milkNext": "Nächstes Visual",
       "milkBack": "Vorheriges Visual",
+      "milkHold": "Dieses Visual halten / wechseln lassen",
       "milkBlock": "Dieses Visual nie wieder zeigen",
       "toggleShortcuts": "Tastenkürzel anzeigen",
       "closeWindow": "Fenster schließen",

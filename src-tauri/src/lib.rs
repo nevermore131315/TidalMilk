@@ -30,6 +30,7 @@ mod window_state;
 mod tidal_api;
 mod save_for_later;
 mod settings_store;
+mod sone_login;
 mod tidal_report;
 pub mod mcp;
 pub mod overlay;
@@ -1117,6 +1118,8 @@ pub fn run() {
             commands::auth::start_pkce_login_window,
             commands::auth::start_pkce_browser_login,
             commands::auth::complete_pkce_browser_login,
+            commands::auth::has_sone_install,
+            commands::auth::use_sone_login,
             commands::auth::logout,
             commands::auth::consume_legacy_auth_notice,
             commands::auth::get_session_user_id,

@@ -1345,6 +1345,16 @@ export async function completePkceBrowserLogin(
   });
 }
 
+/** Whether SONE is installed, so its login can be offered. */
+export async function hasSoneInstall(): Promise<boolean> {
+  return invoke<boolean>("has_sone_install").catch(() => false);
+}
+
+/** Sign in with a copy of SONE's login. */
+export async function copySoneLogin(): Promise<import("../types").AuthTokens> {
+  return invoke("use_sone_login");
+}
+
 export async function parseTokenData(rawText: string): Promise<{
   clientId?: string;
   clientSecret?: string;

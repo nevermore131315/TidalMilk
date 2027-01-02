@@ -15,7 +15,8 @@
       "loginWindow": "Nie udało się utworzyć okna logowania: {{detail}}",
       "loginWindowSetup": "Nie udało się przygotować okna logowania: {{detail}}",
       "noCredentialsFound": "We wklejonym tekście nie znaleziono danych dostępowych ani tokenów.",
-      "pkceMissing": "Ta wersja SONE nie ma wbudowanych danych dostępowych PKCE"
+      "pkceMissing": "Ta wersja SONE nie ma wbudowanych danych dostępowych PKCE",
+      "soneLogin": "Nie znaleziono zalogowanego SONE. Zaloguj się najpierw w SONE albo tutaj."
     },
     "overlay": {
       "hostEmpty": "Host nie może być pusty",

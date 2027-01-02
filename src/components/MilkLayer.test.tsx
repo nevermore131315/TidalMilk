@@ -28,10 +28,12 @@ import MilkLayer from "./MilkLayer";
 import {
   milkBackAtom,
   milkBackgroundAtom,
+  milkHoldAtom,
   milkPresetAtom,
   milkSkipAtom,
   milkTakeoverAtom,
 } from "../atoms/visualizer";
+import { DEFAULT_BINDINGS, shortcutsAtom } from "../lib/shortcuts";
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -123,4 +125,65 @@ it("leaves a window that was already fullscreen the way it was", async () => {
   act(() => store.set(milkTakeoverAtom, false));
   expect(mocks.setFullscreen).not.toHaveBeenCalled();
   expect(screen.queryByTestId("milk-canvas")).toBeNull();
+});
+
+it("stays on a held visual, still changes on request, and gives a released one its full time", async () => {
+  let clock = 1_000;
+  const now = vi.spyOn(performance, "now").mockImplementation(() => clock);
+  const frames = async () => {
+    const drawn = mocks.render.mock.calls.length;
+    await waitFor(() =>
+      expect(mocks.render.mock.calls.length).toBeGreaterThan(drawn + 2),
+    );
+  };
+  try {
+    const store = show();
+    act(() => store.set(milkBackgroundAtom, true));
+    await waitFor(() => expect(store.get(milkPresetAtom)).not.toBeNull());
+    act(() => store.set(milkHoldAtom, true));
+    clock += 60_000;
+    await frames();
+    expect(mocks.loadPreset).toHaveBeenCalledTimes(1);
+
+    act(() => store.set(milkSkipAtom, (n) => n + 1));
+    expect(mocks.loadPreset).toHaveBeenCalledTimes(2);
+    clock += 60_000;
+    await frames();
+    expect(mocks.loadPreset).toHaveBeenCalledTimes(2);
+
+    act(() => store.set(milkHoldAtom, false));
+    await frames();
+    expect(mocks.loadPreset).toHaveBeenCalledTimes(2);
+    clock += 31_000;
+    await frames();
+    expect(mocks.loadPreset).toHaveBeenCalledTimes(3);
+
+    act(() => store.set(milkHoldAtom, true));
+    act(() => store.set(milkBackgroundAtom, false));
+    expect(store.get(milkHoldAtom)).toBe(false);
+  } finally {
+    now.mockRestore();
+  }
+});
+
+it("shows the keys as they are bound when a takeover starts, then fades them", async () => {
+  vi.useFakeTimers();
+  try {
+    const store = show();
+    store.set(shortcutsAtom, {
+      ...DEFAULT_BINDINGS,
+      milkNext: { code: "KeyJ", mod: false, shift: false, alt: false },
+      milkBlock: null,
+    });
+    act(() => store.set(milkTakeoverAtom, true));
+    const hints = screen.getByTestId("milk-hints");
+    expect(hints.textContent).toBe("JNextBBackHHoldEscExit");
+    act(() => void vi.advanceTimersByTime(3_900));
+    expect(hints.className).toContain("opacity-100");
+    act(() => void vi.advanceTimersByTime(200));
+    expect(hints.className).toContain("opacity-0");
+  } finally {
+    vi.useRealTimers();
+    localStorage.clear();
+  }
 });

@@ -15,7 +15,8 @@
       "loginWindow": "Impossibile creare la finestra di accesso: {{detail}}",
       "loginWindowSetup": "Impossibile preparare la finestra di accesso: {{detail}}",
       "noCredentialsFound": "Nessuna credenziale e nessun token nel testo incollato.",
-      "pkceMissing": "Questa versione di SONE non include le credenziali PKCE"
+      "pkceMissing": "Questa versione di SONE non include le credenziali PKCE",
+      "soneLogin": "Nessun SONE connesso trovato. Accedi prima a SONE, oppure accedi qui."
     },
     "overlay": {
       "hostEmpty": "L’host non può essere vuoto",

@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useAtomValue, useSetAtom, useStore } from "jotai";
+import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import {
   milkBackAtom,
   milkBlockedAtom,
+  milkHoldAtom,
   milkPresetAtom,
   milkSkipAtom,
   milkTakeoverAtom,
@@ -13,10 +15,12 @@ import {
 import { useEscapeDismiss } from "../hooks/useEscapeDismiss";
 import { DISMISS_PRIORITY } from "../lib/dismissStack";
 import { PresetDeck } from "../lib/presetDeck";
+import { formatCombo, shortcutsAtom } from "../lib/shortcuts";
 
 const PRESET_MS = 30_000;
 const BLEND_SECONDS = 2.7;
 const CURSOR_HIDE_MS = 2_000;
+const HINTS_MS = 4_000;
 const FRAME_SAMPLES = 1024;
 
 /** Draws until the returned function is called. */
@@ -65,6 +69,10 @@ async function startVisualizer(
   const unsubscribeBack = store.sub(milkBackAtom, () =>
     show(deck.back(store.get(milkBlockedAtom)), BLEND_SECONDS),
   );
+  // A released visual gets its full time again, rather than leaving at once.
+  const unsubscribeHold = store.sub(milkHoldAtom, () => {
+    changedAt = performance.now();
+  });
 
   const left = new Uint8Array(FRAME_SAMPLES).fill(128);
   const right = new Uint8Array(FRAME_SAMPLES).fill(128);
@@ -99,7 +107,8 @@ async function startVisualizer(
       canvas.height = height;
       visualizer.setRendererSize(width, height);
     }
-    if (performance.now() - changedAt > PRESET_MS) showNext(BLEND_SECONDS);
+    if (performance.now() - changedAt > PRESET_MS && !store.get(milkHoldAtom))
+      showNext(BLEND_SECONDS);
     refreshAudio();
     visualizer.render({
       audioLevels: {
@@ -115,6 +124,8 @@ async function startVisualizer(
     cancelAnimationFrame(raf);
     unsubscribeSkip();
     unsubscribeBack();
+    unsubscribeHold();
+    store.set(milkHoldAtom, false);
     store.set(milkPresetAtom, null);
     // Browsers cap live WebGL contexts; toggling would otherwise use them up.
     canvas
@@ -157,6 +168,48 @@ function MilkCanvas({ takeover }: { takeover: boolean }) {
         takeover ? "z-[9998]" : "z-0 pointer-events-none"
       }`}
     />
+  );
+}
+
+/** The keys that work during a takeover, shown as it starts. */
+function KeyHints() {
+  const { t } = useTranslation("browse");
+  const keys = useAtomValue(shortcutsAtom);
+  const [shown, setShown] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setShown(false), HINTS_MS);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const hints = [
+    { combo: keys.milkNext, label: t("milk.hints.next") },
+    { combo: keys.milkBack, label: t("milk.hints.back") },
+    { combo: keys.milkHold, label: t("milk.hints.hold") },
+    { combo: keys.milkBlock, label: t("milk.hints.block") },
+    {
+      combo: { code: "Escape", mod: false, shift: false, alt: false },
+      label: t("milk.hints.exit"),
+    },
+  ].filter((hint) => hint.combo);
+
+  return (
+    <div
+      data-testid="milk-hints"
+      aria-hidden={!shown}
+      className={`absolute inset-x-0 bottom-12 flex justify-center pointer-events-none transition-opacity duration-700 ${shown ? "opacity-100" : "opacity-0"}`}
+    >
+      <div className="flex items-center gap-6 px-6 py-3 rounded-full bg-black/60 text-[14px] text-white/85">
+        {hints.map(({ combo, label }) => (
+          <span key={label} className="flex items-center gap-2">
+            <kbd className="px-2 py-0.5 rounded-md bg-white/15 font-sans font-semibold text-white">
+              {formatCombo(combo)}
+            </kbd>
+            {label}
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -212,6 +265,7 @@ function MilkTakeover() {
           {preset}
         </div>
       )}
+      <KeyHints />
     </div>
   );
 }

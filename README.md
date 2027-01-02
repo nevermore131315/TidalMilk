@@ -25,9 +25,10 @@ It needs a paid [TIDAL](https://tidal.com) subscription and is not affiliated wi
 | `V` | Visualizer fullscreen, interface gone. `V`, `Esc` or a double-click brings it back |
 | `N` | Next visual (they also change every 30 s) |
 | `B` | Previous visual |
+| `H` | Hold this visual; again lets it change |
 | `X` | Never show this visual again |
 
-All five can be rebound under **Shortcuts** in the account menu.
+Fullscreen shows these keys for a few seconds as it opens. All six can be rebound under **Shortcuts** in the account menu.
 
 ## Install
 
@@ -44,6 +45,12 @@ This installs for your user only, without root: the app goes to `~/.local/bin/ti
 launcher. To update, run `git pull` and the script again. The packages and install commands in SONE's README install SONE,
 not TidalMilk.
 
+## Signing in
+
+**Sign in with TIDAL** gives you everything up to Hi-Res. If SONE is installed and signed in on the same computer, **Use my
+SONE login** copies that login instead; SONE stays signed in, and its files are not changed. A **Login Code** works too,
+but TIDAL limits it to AAC at 320 kbps.
+
 ## Status
 
 This is an early version, so far run on one computer: Fedora 45, GNOME on Wayland, NVIDIA.
@@ -51,7 +58,7 @@ This is an early version, so far run on one computer: Fedora 45, GNOME on Waylan
 - **Exclusive and bit-perfect output have not been tested with the visualizer.** It only reads a copy of the audio, so it
   should not change what your DAC gets.
 - **Sign-in may fail** with a "403 Request blocked" page from TIDAL. We have seen it once and don't know the cause. The
-  **Login Code** tab worked instead, but TIDAL limits it to AAC at 320 kbps.
+  other two ways to sign in don't use that page.
 - **About 60 frames per second is the ceiling** for now, on faster monitors too.
 - Some settings still say "SONE".
 

@@ -74,6 +74,7 @@ const USER_TEXT: &[(&str, &str)] = &[
     ("auth.loginWindowSetup", "Failed to set up login window: {{detail}}"),
     ("auth.noCredentialsFound", "Could not find any credentials or tokens in the pasted text."),
     ("auth.pkceMissing", "PKCE credentials are not embedded in this build"),
+    ("auth.soneLogin", "No signed-in SONE was found. Sign in to SONE first, or sign in here."),
     ("overlay.hostEmpty", "Host cannot be empty"),
     ("overlay.hostInvalid", "Invalid host address: {{detail}}"),
     ("overlay.portRange", "Port must be between 1024 and 65535"),

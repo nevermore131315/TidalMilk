@@ -104,6 +104,7 @@ import {
   milkBackAtom,
   milkBackgroundAtom,
   milkBlockedAtom,
+  milkHoldAtom,
   milkPresetAtom,
   milkSkipAtom,
   milkTakeoverAtom,
@@ -1530,6 +1531,15 @@ export function AppInitializer() {
     },
     milkNext: () => store.set(milkSkipAtom, (n) => n + 1),
     milkBack: () => store.set(milkBackAtom, (n) => n + 1),
+    milkHold: () => {
+      if (!store.get(milkPresetAtom)) return;
+      store.set(milkHoldAtom, (on) => !on);
+      showToast(
+        store.get(milkHoldAtom)
+          ? i18n.t("browse:milk.held")
+          : i18n.t("browse:milk.released"),
+      );
+    },
     milkBlock: () => {
       const preset = store.get(milkPresetAtom);
       if (!preset) return;

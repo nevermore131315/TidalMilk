@@ -8,6 +8,8 @@ import {
   getSavedCredentials,
   getDefaultCredentials,
   hasPkceDefaults,
+  hasSoneInstall,
+  copySoneLogin,
   parseTokenData,
   startPkceLoginWindow,
   startPkceBrowserLogin,
@@ -36,7 +38,6 @@ import { QRCodeSVG } from "qrcode.react";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { listen } from "@tauri-apps/api/event";
 import type { AuthTokens } from "../types";
-import Icon from "./Icon";
 
 type AuthMethod = "device" | "pkce" | "import";
 type SimpleTab = "pkce" | "loginCode";
@@ -107,6 +108,11 @@ export default function Login() {
   const [credentialError, setCredentialError] = useState(false);
   const [hasDefaults, setHasDefaults] = useState(false);
   const [hasPkceEmbedded, setHasPkceEmbedded] = useState(false);
+
+  const [soneInstalled, setSoneInstalled] = useState(false);
+  useEffect(() => {
+    void hasSoneInstall().then(setSoneInstalled);
+  }, []);
 
   // Credentials (advanced view)
   const [clientId, setClientId] = useState("");
@@ -388,6 +394,26 @@ export default function Login() {
     }
   };
 
+  // ==================== SONE's login ====================
+
+  const handleSoneLogin = async () => {
+    setError(null);
+    setCredentialError(false);
+    setStep("exchanging");
+    setStatus(t("status.completing"));
+    try {
+      const tokens = await copySoneLogin();
+      setAuthTokens(tokens);
+      setIsAuthenticated(true);
+      setStatus(t("status.loadingLibrary"));
+      if (tokens.user_id) await getUserPlaylists(tokens.user_id);
+    } catch (err: unknown) {
+      setError(formatSoneError(err));
+    }
+    setStep("idle");
+    setStatus("");
+  };
+
   // ==================== Device Code Flow (advanced) ====================
 
   const handleDeviceLogin = async () => {
@@ -597,12 +623,15 @@ export default function Login() {
       )}
       <div className="text-center p-10 bg-th-surface/60 backdrop-blur-sm rounded-2xl shadow-2xl border border-th-border-subtle max-w-lg w-full mx-4 max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="mb-6 flex items-center justify-center gap-0">
-          <div className="w-10 h-12 text-th-accent">
-            <Icon />
-          </div>
+        <div className="mb-6 flex items-center justify-center gap-3">
+          <img
+            src="/sone-icon.png"
+            alt=""
+            className="w-12 h-12 rounded-xl"
+            draggable={false}
+          />
           <h1 className="text-4xl font-bold tracking-tight text-th-text-primary">
-            ONE
+            TidalMilk
           </h1>
         </div>
 
@@ -728,6 +757,9 @@ export default function Login() {
                         }}
                       />
                     </p>
+                    <p className="text-[12px] text-amber-400/80 mb-5">
+                      {t("simple.codeQuality")}
+                    </p>
                     <button
                       onClick={handleSimpleLoginCode}
                       className="w-full px-6 py-3.5 bg-th-accent text-th-on-accent font-bold rounded-full hover:scale-[1.02] hover:brightness-110 transition-all text-[16px] shadow-xl"
@@ -737,6 +769,19 @@ export default function Login() {
                     {/* Spacer to match the PKCE tab's "Open in browser" link height */}
                     <div className="mt-3 h-[18px]" aria-hidden />
                   </>
+                )}
+                {soneInstalled && (
+                  <div className="w-full mt-6 pt-5 border-t border-th-border-subtle/40">
+                    <button
+                      onClick={handleSoneLogin}
+                      className="w-full px-6 py-3 bg-th-hl-med hover:bg-th-inset text-th-text-primary font-medium rounded-full transition-colors text-[14px]"
+                    >
+                      {t("simple.sone")}
+                    </button>
+                    <p className="mt-2 text-[12px] text-th-text-faint">
+                      {t("simple.soneNote")}
+                    </p>
+                  </div>
                 )}
               </div>
             )}

@@ -15,7 +15,8 @@
       "loginWindow": "Kunde inte skapa inloggningsfönstret: {{detail}}",
       "loginWindowSetup": "Kunde inte förbereda inloggningsfönstret: {{detail}}",
       "noCredentialsFound": "Inga API-uppgifter eller tokens hittades i den inklistrade texten.",
-      "pkceMissing": "Den här versionen har inga inbyggda PKCE-uppgifter"
+      "pkceMissing": "Den här versionen har inga inbyggda PKCE-uppgifter",
+      "soneLogin": "Hittade inget inloggat SONE. Logga in i SONE först, eller logga in här."
     },
     "overlay": {
       "hostEmpty": "Värdadressen får inte vara tom",

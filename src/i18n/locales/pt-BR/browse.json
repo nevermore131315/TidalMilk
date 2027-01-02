@@ -76,7 +76,16 @@
   "milk": {
     "background": "Visualizador de fundo",
     "takeover": "Visualizador em tela cheia",
-    "blocked": "Esse visual não aparecerá mais"
+    "blocked": "Esse visual não aparecerá mais",
+    "held": "Este visual vai ficar",
+    "released": "Os visuais voltaram a mudar",
+    "hints": {
+      "next": "Próximo",
+      "back": "Anterior",
+      "hold": "Manter",
+      "block": "Nunca mais",
+      "exit": "Sair"
+    }
   },
   "shortcuts": {
     "title": "Atalhos de teclado",
@@ -107,6 +116,7 @@
       "milkBackground": "Ativar / desativar visualizador de fundo",
       "milkNext": "Próximo visual",
       "milkBack": "Visual anterior",
+      "milkHold": "Manter este visual / deixar mudar",
       "milkBlock": "Nunca mais mostrar este visual",
       "toggleShortcuts": "Mostrar atalhos de teclado",
       "closeWindow": "Fechar janela",

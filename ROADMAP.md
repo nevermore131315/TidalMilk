@@ -4,8 +4,8 @@ Ideas, not promises. Started 2026-12-29.
 
 ## 1. Visualizer controls
 
-- **Key hints:** entering fullscreen shows the keys for about 4 seconds, then fades out.
-- **Hold:** stay on the current visual until released. Next and Back still work while held.
+- **Key hints:** done. Fullscreen shows the keys as it opens, then fades them.
+- **Hold:** done, on `H`. Next and Back still work while held. Turning the visualizer off ends the hold.
 - **Back:** done, on `B`. `N` then retraces forward before dealing new visuals.
 
 ## 2. Collections
@@ -20,8 +20,7 @@ Ideas, not promises. Started 2026-12-29.
 - A first sign-in on 2026-12-29 got a CloudFront 403 "Request blocked" page, in TidalMilk's sign-in window and in
   Firefox. So the block is not specific to our window. The cause is not known.
 - The sign-in code is unchanged from SONE 0.25.1, so check whether SONE has the same problem and report it upstream if so.
-- Login codes work, but TIDAL limits them to AAC. The sign-in screen should say so clearly.
-- Offer to reuse the login of a SONE install on the same computer, only when the user asks for it.
+- Done: the sign-in screen says login codes are limited to AAC, and can copy the login of a SONE on the same computer.
 
 ## 4. Imports
 

@@ -76,7 +76,16 @@
   "milk": {
     "background": "Visualizer background",
     "takeover": "Fullscreen visualizer",
-    "blocked": "You won't see that visual again"
+    "blocked": "You won't see that visual again",
+    "held": "Holding this visual",
+    "released": "Visuals change again",
+    "hints": {
+      "next": "Next",
+      "back": "Back",
+      "hold": "Hold",
+      "block": "Never again",
+      "exit": "Exit"
+    }
   },
   "shortcuts": {
     "title": "Keyboard Shortcuts",
@@ -107,6 +116,7 @@
       "milkBackground": "Visualizer background on / off",
       "milkNext": "Next visual",
       "milkBack": "Previous visual",
+      "milkHold": "Hold this visual / let it change",
       "milkBlock": "Never show this visual again",
       "toggleShortcuts": "Show keyboard shortcuts",
       "closeWindow": "Close window",

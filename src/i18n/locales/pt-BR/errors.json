@@ -15,7 +15,8 @@
       "loginWindow": "Não foi possível criar a janela de login: {{detail}}",
       "loginWindowSetup": "Não foi possível configurar a janela de login: {{detail}}",
       "noCredentialsFound": "Nenhuma credencial ou token encontrado no texto colado.",
-      "pkceMissing": "Esta versão não inclui credenciais PKCE"
+      "pkceMissing": "Esta versão não inclui credenciais PKCE",
+      "soneLogin": "Nenhum SONE conectado foi encontrado. Entre primeiro no SONE ou entre aqui."
     },
     "overlay": {
       "hostEmpty": "O host não pode ficar vazio",

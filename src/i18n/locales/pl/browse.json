@@ -76,7 +76,16 @@
   "milk": {
     "background": "Wizualizacja w tle",
     "takeover": "Wizualizacja na pełnym ekranie",
-    "blocked": "Ta wizualizacja już się nie pojawi"
+    "blocked": "Ta wizualizacja już się nie pojawi",
+    "held": "Ta wizualizacja zostaje",
+    "released": "Wizualizacje znów się zmieniają",
+    "hints": {
+      "next": "Następna",
+      "back": "Poprzednia",
+      "hold": "Zatrzymaj",
+      "block": "Nigdy więcej",
+      "exit": "Wyjdź"
+    }
   },
   "shortcuts": {
     "title": "Skróty klawiszowe",
@@ -107,6 +116,7 @@
       "milkBackground": "Wizualizacja w tle wł. / wył.",
       "milkNext": "Następna wizualizacja",
       "milkBack": "Poprzednia wizualizacja",
+      "milkHold": "Zatrzymaj tę wizualizację / pozwól na zmianę",
       "milkBlock": "Nie pokazuj więcej tej wizualizacji",
       "toggleShortcuts": "Pokaż skróty klawiszowe",
       "closeWindow": "Zamknij okno",

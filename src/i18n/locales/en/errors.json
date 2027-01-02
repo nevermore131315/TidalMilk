@@ -15,7 +15,8 @@
       "loginWindow": "Failed to create login window: {{detail}}",
       "loginWindowSetup": "Failed to set up login window: {{detail}}",
       "noCredentialsFound": "Could not find any credentials or tokens in the pasted text.",
-      "pkceMissing": "PKCE credentials are not embedded in this build"
+      "pkceMissing": "PKCE credentials are not embedded in this build",
+      "soneLogin": "No signed-in SONE was found. Sign in to SONE first, or sign in here."
     },
     "overlay": {
       "hostEmpty": "Host cannot be empty",

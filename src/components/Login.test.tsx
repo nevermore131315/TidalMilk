@@ -10,6 +10,8 @@ import { Provider, createStore } from "jotai";
 import { listen } from "@tauri-apps/api/event";
 import { tvModeAtom, tvSignInReturnAtom } from "../atoms/tv";
 import { loadLanguage } from "../i18n";
+import { copySoneLogin, hasSoneInstall } from "../api/tidal";
+import { isAuthenticatedAtom } from "../atoms/auth";
 import Login from "./Login";
 
 vi.mock("../hooks/useAuth", () => ({
@@ -30,6 +32,8 @@ vi.mock("../api/tidal", () => ({
   })),
   hasPkceDefaults: vi.fn(async () => true),
   parseTokenData: vi.fn(),
+  hasSoneInstall: vi.fn(async () => false),
+  copySoneLogin: vi.fn(),
   startPkceLoginWindow: vi.fn(),
   startPkceBrowserLogin: vi.fn(),
   completePkceBrowserLogin: vi.fn(),
@@ -109,4 +113,39 @@ it("keeps the way back out of storage, so a restart drops it", () => {
   expect(localStorage.length).toBe(0);
   expect(sessionStorage.length).toBe(0);
   expect(createStore().get(tvSignInReturnAtom)).toBe(false);
+});
+
+it("offers SONE's login only when SONE is installed", async () => {
+  renderLogin(false);
+  await screen.findByText("Sign in with TIDAL");
+  expect(screen.queryByText("Use my SONE login")).toBeNull();
+});
+
+it("signs in with SONE's login, and says why when it can't", async () => {
+  vi.mocked(hasSoneInstall).mockResolvedValueOnce(true);
+  vi.mocked(copySoneLogin)
+    .mockRejectedValueOnce({
+      kind: "User",
+      message: { code: "auth.soneLogin", detail: null },
+    })
+    .mockResolvedValueOnce({
+      access_token: "a",
+      refresh_token: "r",
+      expires_in: 1,
+      token_type: "Bearer",
+      user_id: 1,
+    });
+  const { store } = renderLogin(false);
+  fireEvent.click(await screen.findByText("Use my SONE login"));
+  expect(await screen.findByText(/No signed-in SONE was found/)).toBeTruthy();
+  expect(store.get(isAuthenticatedAtom)).toBe(false);
+
+  await act(async () => fireEvent.click(screen.getByText("Use my SONE login")));
+  expect(store.get(isAuthenticatedAtom)).toBe(true);
+});
+
+it("warns that a login code is limited to AAC", async () => {
+  renderLogin(false);
+  fireEvent.click(await screen.findByText("Login Code"));
+  expect(screen.getByText(/Plays in AAC at up to 320/)).toBeTruthy();
 });

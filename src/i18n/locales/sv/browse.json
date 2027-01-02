@@ -76,7 +76,16 @@
   "milk": {
     "background": "Visualisering i bakgrunden",
     "takeover": "Visualisering i helskärm",
-    "blocked": "Den visualiseringen visas inte igen"
+    "blocked": "Den visualiseringen visas inte igen",
+    "held": "Den här visualiseringen stannar",
+    "released": "Visualiseringarna växlar igen",
+    "hints": {
+      "next": "Nästa",
+      "back": "Föregående",
+      "hold": "Behåll",
+      "block": "Aldrig mer",
+      "exit": "Avsluta"
+    }
   },
   "shortcuts": {
     "title": "Kortkommandon",
@@ -107,6 +116,7 @@
       "milkBackground": "Visualisering i bakgrunden på/av",
       "milkNext": "Nästa visualisering",
       "milkBack": "Föregående visualisering",
+      "milkHold": "Behåll den här visualiseringen / låt den växla",
       "milkBlock": "Visa aldrig den här visualiseringen igen",
       "toggleShortcuts": "Visa kortkommandon",
       "closeWindow": "Stäng fönstret",
